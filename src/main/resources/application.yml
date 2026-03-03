@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: LearningSpring
+
+  output:
+    ansi:
+      enabled: always
+
+  messages:
+    encoding: UTF-8
+    
+  security:
+    user:
+      name: ${APP_USER:mugiwara}
+      password: ${APP_PASSWORD:mugi2026}
+      roles: ${APP_USER_ROLE:USER}
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/learningspring}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    user: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+logging:
+  level:
+    org.flywaydb: INFO
+    org.hibernate.SQL: INFO

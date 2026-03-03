@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8" />
+    <title>LearningSpring - Accueil</title>
+</head>
+<body>
+    <h1>Bienvenue sur LearningSpring</h1>
+    <p sec:authorize="isAuthenticated()">Vous êtes connecté en tant que <strong sec:authentication="name">user</strong>.</p>
+    <p sec:authorize="isAnonymous()">Vous n'êtes pas connecté.</p>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Se déconnecter</button>
+    </form>
+</body>
+</html>
