@@ -7,6 +7,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -29,11 +30,13 @@ public class TaskController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN','USER')")
     public List<TaskItem> findAll() {
         return taskService.findAll();
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','USER')")
     public ResponseEntity<TaskItem> findById(@PathVariable("id") Long id) {
         return taskService.findById(id)
                 .map(ResponseEntity::ok)
@@ -41,12 +44,14 @@ public class TaskController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<TaskItem> create(@Valid @RequestBody TaskRequest request) {
         TaskItem savedTaskItem = taskService.create(request.title(), request.description(), request.completed());
         return ResponseEntity.status(HttpStatus.CREATED).body(savedTaskItem);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN')")
     public ResponseEntity<TaskItem> update(@PathVariable("id") Long id, @Valid @RequestBody TaskRequest request) {
         return taskService.update(id, request.title(), request.description(), request.completed())
                 .map(ResponseEntity::ok)
@@ -54,6 +59,7 @@ public class TaskController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN')")
     public ResponseEntity<Void> delete(@PathVariable("id") Long id) {
         if (!taskService.delete(id)) {
             return ResponseEntity.notFound().build();
